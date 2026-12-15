@@ -1,42 +1,31 @@
 # Security policy
 
-This project handles personal data by design, so a defect in it can be a privacy
-incident rather than an ordinary bug. Please report anything in the categories below
-privately.
-
-## What counts as a security issue
-
-- **Redaction bypass.** Input that contains an identifier the pattern recognizer claims to
-  cover (email, SSN, payment card, phone, IPv4) and comes out of `RedactionPipeline`
-  unredacted under a policy that should have obscured it.
-- **Token reversal or collision.** Any way to recover an original value from a
-  `TOKENIZE` pseudonym without the key, or to force two distinct values to the same token
-  more often than the truncated length implies.
-- **Audit chain weakness.** An edit to an `EvidenceLog` record that `verify()` does not
-  detect, other than a full rewrite of the chain, which is documented as out of scope.
-- **Gate bypass.** A `ModelCard` that passes a `PromotionGate` it should fail.
-
-## Reporting
-
-Use GitHub's private vulnerability reporting:
-<https://github.com/gbenletoluwase/privacy-preserving-control-plane/security/advisories/new>
-
-Please include a minimal reproduction using synthetic data. Never include real personal
-data in a report.
-
-You can expect an acknowledgement within five working days. Fixes are released as a
-patch version and credited in the changelog unless you ask otherwise.
-
 ## Supported versions
 
-Only the latest release receives security fixes while the project is pre-1.0.
+The default branch and the latest release receive fixes. Older tags are
+supported as time allows.
 
-## Operational guidance
+## Reporting a vulnerability
 
-- Load the `TOKENIZE` key from a secrets manager. The key in `ControlPlaneDemo` is a
-  placeholder and must never be used outside the demo.
-- `HASH` is unkeyed. Use it only for high-entropy values; low-entropy values such as
-  phone numbers can be reversed by enumeration.
-- The built-in recognizer covers structured, mostly US-format identifiers. It does not
-  find names or free-text personal data. Treat its output as reduced risk, not as
-  anonymized.
+Use GitHub's private report form: **Security → Report a vulnerability** on this
+repository. Please do not open a public issue first.
+
+Include:
+
+- the affected version, tag or commit
+- steps to reproduce, ideally a minimal case
+- the impact you expect
+- a suggested fix if you have one
+
+## What to expect
+
+- acknowledgement within three working days
+- an assessment and a rough timeline within ten working days
+- credit in the advisory, unless you ask to stay anonymous
+
+## Scope
+
+This policy covers the code in this repository. Vulnerabilities in dependencies
+belong in the projects that ship them.
+
+Maintained by [@caelangleason-spec](https://github.com/caelangleason-spec). Last reviewed 2026.

@@ -1,9 +1,25 @@
 # privacy-preserving-control-plane
 
-[![CI](https://github.com/gbenletoluwase/privacy-preserving-control-plane/actions/workflows/ci.yml/badge.svg)](https://github.com/gbenletoluwase/privacy-preserving-control-plane/actions/workflows/ci.yml)
-![Java 21+](https://img.shields.io/badge/Java-21%2B-007396?logo=openjdk&logoColor=white)
-![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+A closed-loop control plane for cloud-native distributed systems: forecast-driven autoscaling, streaming-pipeline recalibration, governed ML model lifecycles, and detection paired with automated recovery. Includes zero-shot multilingual PII redaction at the point of processing
+
+[![CI](https://github.com/gbenletoluwase/privacy-preserving-control-plane/actions/workflows/ci.yml/badge.svg)](https://github.com/gbenletoluwase/privacy-preserving-control-plane/actions/workflows/ci.yml) ![Java 21+](https://img.shields.io/badge/Java-21%2B-007396?logo=openjdk&logoColor=white) ![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+## Table of contents
+
+- [Why these four](#why-these-four)
+- [Quick start](#quick-start)
+- [The four mechanisms](#the-four-mechanisms)
+- [1. Forecast-driven autoscaling](#1-forecast-driven-autoscaling)
+- [2. Privacy-preserving redaction](#2-privacy-preserving-redaction)
+- [3. Governed model promotion](#3-governed-model-promotion)
+- [4. Drift and anomaly detection](#4-drift-and-anomaly-detection)
+- [Design notes](#design-notes)
+- [What is deliberately not here](#what-is-deliberately-not-here)
+- [Project layout](#project-layout)
+- [Testing](#testing)
+- [Contributing and security](#contributing-and-security)
+
+---
 
 A control plane for the layer where cloud-native data pipelines actually break: not the
 application logic, but the orchestration around it. Four mechanisms, each useful alone,
@@ -263,6 +279,10 @@ handles personal data, please report redaction bypasses and other vulnerabilitie
 privately as described in [SECURITY.md](SECURITY.md). Notable changes are recorded in
 [CHANGELOG.md](CHANGELOG.md).
 
+## Contributing
+
+Open an issue before a large change.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+`MIT` — see [LICENSE](LICENSE), which is the original licence and has not been modified.

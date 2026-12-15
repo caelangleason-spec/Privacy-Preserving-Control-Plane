@@ -31,3 +31,7 @@ so that this one stays dependency free.
 
 Do not open public issues for redaction bypasses or other vulnerabilities. See
 [SECURITY.md](SECURITY.md).
+
+## Maintainer
+
+This repository is maintained by [@caelangleason-spec](https://github.com/caelangleason-spec).
